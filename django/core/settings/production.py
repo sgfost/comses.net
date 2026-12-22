@@ -27,43 +27,52 @@ SOCIALACCOUNT_PROVIDERS.pop("orcid", None)
 # https://django-csp.readthedocs.io/en/latest/index.html
 #
 # Full CSP Spec: https://www.w3.org/TR/CSP/
-CSP_DEFAULT_SRC = (
-    "'self'",
-    "https://comses.net",
-    "https://*.comses.net",
-    "https://hcaptcha.com",
-    "https://*.hcaptcha.com",
+CONTENT_SECURITY_POLICY_REPORT_ONLY["DIRECTIVES"].update(
+    {
+        "default-src": [
+            "'self'",
+            "https://comses.net",
+            "https://*.comses.net",
+            "https://hcaptcha.com",
+            "https://*.hcaptcha.com",
+        ],
+        "script-src": [
+            "'self'",
+            NONCE,
+            "cdnjs.cloudflare.com",
+            "browser.sentry-cdn.com",
+            "www.googletagmanager.com",
+            "https://comses.net",
+            "https://*.comses.net",
+            "https://hcaptcha.com",
+            "https://*.hcaptcha.com",
+        ],
+        "connect-src": [
+            "'self'",
+            "ws:",  # websockets
+            "api.ror.org",  # RoR affiliations dropdown support
+            "cdn.jsdelivr.net",  # codemirror spell checker
+            "*.comses.net",  # sentry.comses.net / forum.comses.net
+            "www.google-analytics.com",  # google analytics
+            "analytics.google.com",
+            "stats.g.doubleclick.net",
+            "export.highcharts.com",  # highcharts metrics export
+            "https://hcaptcha.com",
+            "https://*.hcaptcha.com",
+        ],
+        "img-src": [
+            "'self'",
+            "data:",
+            "i.ytimg.com",
+            "img.youtube.com",
+            "https://*.google-analytics.com",
+            "https://*.googletagmanager.com",
+            "https://*.analytics.google.com",
+            "https://*.g.doubleclick.net",
+            "https://*.google.com",
+        ],
+    }
 )
-CSP_SCRIPT_SRC = (
-    "'self'",
-    "cdnjs.cloudflare.com",
-    "browser.sentry-cdn.com",
-    "www.googletagmanager.com",
-    "https://comses.net",
-    "https://*.comses.net",
-    "https://hcaptcha.com",
-    "https://*.hcaptcha.com",
-)
-CSP_CONNECT_SRC = (
-    "'self'",
-    "ws:",  # websockets
-    "api.ror.org",  # RoR affiliations dropdown support
-    "cdn.jsdelivr.net",  # codemirror spell checker
-    "*.comses.net",  # sentry.comses.net / forum.comses.net
-    "www.google-analytics.com",  # google analytics
-    "analytics.google.com",
-)
-CSP_IMG_SRC = (
-    "'self'",
-    "data:",
-    "i.ytimg.com",
-    "https://*.google-analytics.com",
-    "https://*.googletagmanager.com",
-    "https://*.analytics.google.com",
-    "https://*.g.doubleclick.net",
-    "https://*.google.com",
-)
-CSP_INCLUDE_NONCE_IN = ["script-src"]
 
 # set up robots + sitemaps inclusion https://django-robots.readthedocs.io/en/latest/
 ROBOTS_SITEMAP_URLS = [f"{BASE_URL}/sitemap.xml"]

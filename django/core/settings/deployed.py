@@ -35,48 +35,53 @@ ANYMAIL = {
 }
 
 # Staging defaults. Production overrides the directives that differ.
-CSP_DEFAULT_SRC = (
-    "'self'",
-    "https://*.comses.net",
-    "https://hcaptcha.com",
-    "https://*.hcaptcha.com",
+CONTENT_SECURITY_POLICY_REPORT_ONLY["DIRECTIVES"].update(
+    {
+        "default-src": [
+            "'self'",
+            "https://*.comses.net",
+            "https://hcaptcha.com",
+            "https://*.hcaptcha.com",
+        ],
+        "script-src": [
+            "'self'",
+            NONCE,
+            "cdnjs.cloudflare.com",
+            "browser.sentry-cdn.com",
+            "www.googletagmanager.com",
+            "www.google-analytics.com",
+            "https://comses.net",
+            "https://*.comses.net",
+            "https://hcaptcha.com",
+            "https://*.hcaptcha.com",
+        ],
+        "font-src": [
+            "'self'",
+            "data:",
+            "fonts.googleapis.com",
+            "fonts.gstatic.com",
+            "maxcdn.bootstrapcdn.com",
+        ],
+        "style-src": [
+            "'self'",
+            "cdnjs.cloudflare.com",
+            "maxcdn.bootstrapcdn.com",
+            "fonts.googleapis.com",
+            "https://hcaptcha.com",
+            "https://*.hcaptcha.com",
+            "'unsafe-inline'",
+        ],
+        "img-src": ["'self'", "data:", "i.ytimg.com", "img.youtube.com"],
+        "frame-src": [
+            "'self'",
+            "*.comses.net",
+            "youtube.com",
+            "www.youtube.com",
+            "https://hcaptcha.com",
+            "https://*.hcaptcha.com",
+        ],
+    }
 )
-CSP_SCRIPT_SRC = (
-    "'self'",
-    "cdnjs.cloudflare.com",
-    "browser.sentry-cdn.com",
-    "www.googletagmanager.com",
-    "www.google-analytics.com",
-    "https://comses.net",
-    "https://*.comses.net",
-    "https://hcaptcha.com",
-    "https://*.hcaptcha.com",
-)
-CSP_FONT_SRC = (
-    "'self'",
-    "fonts.googleapis.com",
-    "fonts.gstatic.com",
-    "maxcdn.bootstrapcdn.com",
-)
-CSP_STYLE_SRC = (
-    "'self'",
-    "cdnjs.cloudflare.com",
-    "maxcdn.bootstrapcdn.com",
-    "fonts.googleapis.com",
-    "https://hcaptcha.com",
-    "https://*.hcaptcha.com",
-    "'unsafe-inline'",
-)
-CSP_IMG_SRC = ("'self'", "data:", "i.ytimg.com")
-CSP_FRAME_SRC = (
-    "'self'",
-    "*.comses.net",
-    "youtube.com",
-    "www.youtube.com",
-    "https://hcaptcha.com",
-    "https://*.hcaptcha.com",
-)
-CSP_INCLUDE_NONCE_IN = ["script-src"]
 
 LOGGING = {
     "version": 1,

@@ -17,6 +17,7 @@ from collections import namedtuple
 from enum import Enum
 from pathlib import Path
 
+from csp.constants import NONCE
 from django.contrib.messages import constants as messages
 
 from core.request_logging import configure_request_logging
@@ -134,6 +135,7 @@ DJANGO_APPS = [
 THIRD_PARTY_APPS = [
     "hcaptcha_field",
     "cookielaw",
+    "csp",
     "django_extensions",
     "django_vite",
     "guardian",
@@ -199,48 +201,57 @@ AUTHENTICATION_BACKENDS = (
 # Full CSP Spec: https://www.w3.org/TR/CSP/
 
 
+# Violations are only logged to the browser console. To enforce the policy, rename this setting to
+# CONTENT_SECURITY_POLICY here, in deployed.py and in production.py.
+#
 # basic development settings, override with more paranoid in staging/prod
-CSP_DEFAULT_SRC = ("'self'", "localhost:*", "ws:")
-CSP_SCRIPT_SRC = (
-    "'self'",
-    "localhost:*",
-    "cdnjs.cloudflare.com",
-    "browser.sentry-cdn.com",
-    "www.googletagmanager.com",
-    "https://*.comses.net",
-    "https://hcaptcha.com",
-    "https://*.hcaptcha.com",
-)
-CSP_CONNECT_SRC = (
-    "'self'",
-    "localhost:*",
-    "ws:",  # websockets
-    "api.ror.org",  # RoR affiliations dropdown support
-    "cdn.jsdelivr.net",  # codemirror spell checker
-    "*.comses.net",  # sentry.comses.net / forum.comses.net
-    "www.google-analytics.com",  # google analytics
-    "export.highcharts.com",  # highcharts metrics export
-)
-CSP_FONT_SRC = ("'self'", "fonts.googleapis.com", "fonts.gstatic.com", "localhost:*")
-CSP_STYLE_SRC = (
-    "'self'",
-    "cdnjs.cloudflare.com",
-    "fonts.googleapis.com",
-    "maxcdn.bootstrapcdn.com",  # font awesome fonts
-    "localhost:*",
-    "'unsafe-inline'",
-)
-CSP_IMG_SRC = ("'self'", "data:", "localhost:*", "i.ytimg.com")
-CSP_FRAME_SRC = (
-    "'self'",
-    "*.comses.net",
-    "youtube.com",
-    "*.youtube.com",
-    "https://hcaptcha.com",
-    "https://*.hcaptcha.com",
-)
-CSP_INCLUDE_NONCE_IN = ["script-src"]
-CSP_EXCLUDE_URL_PREFIXES = ("/wagtail/admin", "/django/admin")
+CONTENT_SECURITY_POLICY_REPORT_ONLY = {
+    "EXCLUDE_URL_PREFIXES": ["/wagtail/admin", "/django/admin"],
+    "DIRECTIVES": {
+        "default-src": ["'self'", "localhost:*", "ws:"],
+        "script-src": [
+            "'self'",
+            NONCE,
+            "localhost:*",
+            "cdnjs.cloudflare.com",
+            "browser.sentry-cdn.com",
+            "www.googletagmanager.com",
+            "https://*.comses.net",
+            "https://hcaptcha.com",
+            "https://*.hcaptcha.com",
+        ],
+        "connect-src": [
+            "'self'",
+            "localhost:*",
+            "ws:",  # websockets
+            "api.ror.org",  # RoR affiliations dropdown support
+            "cdn.jsdelivr.net",  # codemirror spell checker
+            "*.comses.net",  # sentry.comses.net / forum.comses.net
+            "www.google-analytics.com",  # google analytics
+            "export.highcharts.com",  # highcharts metrics export
+            "https://hcaptcha.com",
+            "https://*.hcaptcha.com",
+        ],
+        "font-src": ["'self'", "data:", "fonts.googleapis.com", "fonts.gstatic.com", "localhost:*"],
+        "style-src": [
+            "'self'",
+            "cdnjs.cloudflare.com",
+            "fonts.googleapis.com",
+            "maxcdn.bootstrapcdn.com",  # font awesome fonts
+            "localhost:*",
+            "'unsafe-inline'",
+        ],
+        "img-src": ["'self'", "data:", "localhost:*", "i.ytimg.com", "img.youtube.com"],
+        "frame-src": [
+            "'self'",
+            "*.comses.net",
+            "youtube.com",
+            "*.youtube.com",
+            "https://hcaptcha.com",
+            "https://*.hcaptcha.com",
+        ],
+    },
+}
 
 
 # Enable the sites framework for Wagtail + django-allauth
